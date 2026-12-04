@@ -1,0 +1,43 @@
+{
+  "name": "grok-bot-terminal",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "next dev --turbopack -H 0.0.0.0 -p 41773",
+    "prebuild": "node scripts/make-icons.mjs",
+    "build": "next build && node scripts/make-sw.mjs",
+    "preview": "node scripts/serve.mjs",
+    "lint": "eslint",
+    "check": "tsx scripts/check-sim.ts",
+    "desktop": "electron electron/main.cjs",
+    "desktop:build": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "next": "15.5.29"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "@eslint/eslintrc": "^3",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "dev.grokbot.terminal",
+    "productName": "Grok Bot Terminal",
+    "directories": { "output": "dist-desktop" },
+    "files": ["out/**/*", "electron/**/*", "package.json"],
+    "linux": { "target": ["AppImage"], "category": "Utility" },
+    "mac": { "target": ["dmg"], "category": "public.app-category.finance" },
+    "win": { "target": ["nsis"] }
+  }
+}

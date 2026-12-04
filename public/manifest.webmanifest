@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Grok Bot Terminal",
+  "short_name": "Grok Bot",
+  "description": "Simulated overnight multi-agent terminal. Not financial advice.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e141c",
+  "theme_color": "#0e141c",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
